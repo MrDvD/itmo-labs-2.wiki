@@ -33,7 +33,7 @@ objA.f() // (1) - что выведет?
 let objB = {test: "hi", f: objA.f}
 objB.f() // (2) - что выведет?
 
-let objC = {test: "hi", f: () => console.log(this.test)}
+let objC = {test: "wowie", f: () => console.log(this.test)}
 objC.f() // (3) - что выведет?
 ```
 3. Версии ECMAScript, новые возможности ES6 и ES7.
