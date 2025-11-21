@@ -113,6 +113,16 @@ objC.f() // (3) - что выведет?
 	- какие другие типы эффектов есть в ZIO?
 	- способы создания эффектов
 	- мемоизация и демонизация эффектов
+	- какие проблемы с точки зрения производительности могут быть в коде ниже:
+
+```[scala]
+def apply[T](effectA: UIO[T], effectB: UIO[T], daemonFunc: (a: T, b: T) => UIO[Unit], pick: Boolean): UIO[Either[T, T]] =
+	for {
+		res <- effectA.zipPar(effectB)
+		(a, b) <- res
+		_ <- daemonFunc(a, b).forkDaemon
+	} yield if (pick) Right(a) else Left(b)
+```
 4. ZIO Layers
 	- что это такое
 	- зачем использовать, если есть конструкторы объектов
