@@ -138,6 +138,72 @@ def apply[T](effectA: UIO[T], effectB: UIO[T], daemonFunc: (a: T, b: T) => UIO[U
 	- виды threadpool'ов в ZIO, отличия между ними
 	- что будет, если параллельно асинхронно запустить много эффектов, каждый из которых выполняется в течение длительного времени _(по типу вычисления чисел Фибоначчи)_?
 
+# Микроконтрольная работа №5
+
+> Содержание варианта приводится для ознакомления.
+
+> В 2025-2026 учебном году было выдано **два варианта** этой микроконтрольной, в дальнейшем лектор обещал увеличить их количество.
+
+> На этой микроконтрольной работе впервые была использована **онлайн-платформа** для проведения тестирования и автоматической проверки результатов.
+
+### Вариант 1
+
+1. Как называются бины, выполняющие функцию Model из модели MVC в JSF?
+   - [ ] ManipulatedBeans
+   - [x] ManagedBeans
+   - [ ] JSFBeans
+   - [ ] FaceletsBeans
+   - [ ] FacesBeans
+2. Ниже представлены два определения CDI бинов, различающиеся только областью видимости. У обоих бинов из связанного представления сперва вызывается метод `activateEasyVariant()`, а затем - `getEasyVariant()`. Выберите определение бина, который выдаст сложный вариант студенту на микроконтрольную _(вызов метода `getEasyVariant()` вернет `false`)_
+
+   - [x] **Вариант A:**
+   ```java
+   @Named
+   @RequestScoped
+   public class MicrokrBean {
+       private boolean easyVariant;
+       
+       public void activateEasyVariant() {
+           easyVariant = true;
+       }
+       
+       public boolean getEasyVariant() {
+           return easyVariant;
+       }
+   }
+   ```
+   - [ ] **Вариант B:**
+   ```java
+   @Named
+   @SessionScoped
+   public class MicrokrBean {
+       private boolean easyVariant;
+       
+       public void activateEasyVariant() {
+           easyVariant = true;
+       }
+       
+       public boolean getEasyVariant() {
+           return easyVariant;
+       }
+   }
+   ```
+3. Как называется инструмент, применяемый в JSF для проверки соответствия значения параметра заданным ограничениям? _(Введите одно слово на английском языке)_
+
+**Ответ:** `Validator`
+
+4. На какой фазе обработки событий JSF вызываются конвертеры?
+- [ ] Invoke application
+- [ ] Update model values
+- [ ] Render response
+- [ ] Restore view
+- [ ] Process validations
+- [x] Apply request values
+
+5. Предположим есть бин с именем `student` и методом `save`. Требуется в facelet добавить кнопку для сохранения измененной информации о студенте. Напишите EL-выражение, которое должно быть указано в атрибуте `action` соответствующего тега `h.commandButton`. _(EL-выражение нужно писать БЕЗ кавычек!)_
+
+**Ответ:** `#{student.save}`
+
 # Рубежный контроль №1
 
 > Содержание билета приводится для ознакомления.
